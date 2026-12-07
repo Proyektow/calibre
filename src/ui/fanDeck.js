@@ -12,7 +12,7 @@ export const BLADE_META = [
     tabFg: '#FAF9F6',
     dark: false,
     angle: -65,
-    len: '348px',
+    len: '305px',
   },
   {
     id: '02',
@@ -23,7 +23,7 @@ export const BLADE_META = [
     tabFg: '#FAF9F6',
     dark: false,
     angle: -52,
-    len: '390px',
+    len: '362px',
   },
   {
     id: '03',
@@ -34,7 +34,7 @@ export const BLADE_META = [
     tabFg: '#FAF9F6',
     dark: false,
     angle: -39,
-    len: '426px',
+    len: '415px',
   },
   {
     id: '04',
@@ -45,7 +45,7 @@ export const BLADE_META = [
     tabFg: '#121417',
     dark: false,
     angle: -26,
-    len: '454px',
+    len: '466px',
   },
   {
     id: '05',
@@ -56,7 +56,7 @@ export const BLADE_META = [
     tabFg: '#121417',
     dark: true,
     angle: -13,
-    len: '476px',
+    len: '515px',
   },
   {
     id: '06',
@@ -67,7 +67,7 @@ export const BLADE_META = [
     tabFg: '#FAF9F6',
     dark: false,
     angle: 0,
-    len: '492px',
+    len: '562px',
   },
 ];
 
@@ -202,7 +202,7 @@ export function mountShell(rootEl) {
                 class="fan-swatch"
                 data-swatch-id="${b.id}"
                 data-swatch-idx="${idx}"
-                style="--swatch-angle: ${b.angle}deg; --swatch-len: min(${b.len}, 58dvh); z-index: ${10 + (BLADE_META.length - idx)}; background: ${b.bg}; color: ${b.dark ? '#F3F1EA' : '#121417'};"
+                style="--swatch-angle: ${b.angle}deg; --swatch-len: min(${b.len}, 68dvh); z-index: ${10 + (BLADE_META.length - idx)}; background: ${b.bg}; color: ${b.dark ? '#F3F1EA' : '#121417'};"
               >
                 <div class="fan-swatch-head" style="background: ${b.tab}; color: ${b.tabFg};">
                   <div class="fan-swatch-num-row">
