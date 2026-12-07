@@ -1,0 +1,56 @@
+:root {
+  /* Chasis & Tinta */
+  --chassis: #D6D2C9;
+  --chassis-dark: #C3BEB3;
+  --ink: #121417;
+  --ink-muted: #525760;
+  --ink-hair: rgba(18, 20, 23, 0.16);
+  --ink-grid: rgba(18, 20, 23, 0.08);
+
+  /* Remache de Latón */
+  --brass: #C49A3D;
+  --brass-hi: #DFBE6A;
+  --brass-lo: #8A681F;
+
+  /* Lámina 01: Cálculo */
+  --b1-bg: #F7F4EC;
+  --b1-tab: #1D4E89;
+  --b1-fg: #FAF9F6;
+
+  /* Lámina 02: Caja */
+  --b2-bg: #F3F0E6;
+  --b2-tab: #1B6B50;
+  --b2-fg: #FAF9F6;
+
+  /* Lámina 03: Relé */
+  --b3-bg: #F1ECE1;
+  --b3-tab: #D9531E;
+  --b3-fg: #FAF9F6;
+
+  /* Lámina 04: Nota */
+  --b4-bg: #EFF1F3;
+  --b4-tab: #C99214;
+  --b4-fg: #121417;
+
+  /* Lámina 05: Sensor */
+  --b5-bg: #16191D;
+  --b5-tab: #2BB5C0;
+  --b5-fg: #121417;
+  --b5-ink: #F3F1EA;
+  --b5-cyan: #2BB5C0;
+
+  /* Lámina 06: Señal */
+  --b6-bg: #FAF9F6;
+  --b6-tab: #B8293D;
+  --b6-fg: #FAF9F6;
+
+  /* Geometría & Tinta */
+  --border-w: 1.5px;
+  --border: 1.5px solid #121417;
+  --shadow-hard: 2px 2px 0 #121417;
+  --shadow-hard-lg: 4px 4px 0 #121417;
+
+  /* Tipografía Suiza */
+  --font-display: 'Archivo', 'Helvetica Neue', sans-serif;
+  --font-mono: 'JetBrains Mono', 'Courier New', monospace;
+}

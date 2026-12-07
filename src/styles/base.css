@@ -1,0 +1,465 @@
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html,
+body {
+  width: 100%;
+  height: 100dvh;
+  overflow: hidden;
+  background-color: var(--chassis);
+  color: var(--ink);
+  font-family: var(--font-mono);
+  font-size: 13px;
+  line-height: 1.35;
+  -webkit-font-smoothing: antialiased;
+  -webkit-tap-highlight-color: transparent;
+  user-select: none;
+  touch-action: manipulation;
+}
+
+input,
+textarea,
+select {
+  font-family: var(--font-mono);
+  color: inherit;
+  user-select: text;
+}
+
+button {
+  font-family: var(--font-mono);
+  color: inherit;
+  cursor: pointer;
+  background: none;
+  border: none;
+}
+
+button:focus-visible,
+input:focus-visible,
+textarea:focus-visible {
+  outline: 2px solid var(--ink);
+  outline-offset: 1px;
+}
+
+#app {
+  position: relative;
+  width: 100%;
+  height: 100dvh;
+  display: flex;
+  justify-content: center;
+  align-items: stretch;
+  background-color: var(--chassis);
+}
+
+/* Chasis Arquitectónico */
+.chassis-shell {
+  position: relative;
+  width: min(440px, 100vw);
+  height: 100dvh;
+  background-color: var(--chassis);
+  border-left: var(--border);
+  border-right: var(--border);
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  padding-top: env(safe-area-inset-top, 0px);
+  padding-bottom: env(safe-area-inset-bottom, 0px);
+}
+
+@media (max-width: 520px) {
+  .chassis-shell {
+    width: 100vw;
+    border-left: none;
+    border-right: none;
+  }
+}
+
+/* Marcas de registro tipográfico en las 4 esquinas */
+.reg-marks {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 65;
+}
+
+.reg-mark {
+  position: absolute;
+  font-family: var(--font-mono);
+  font-size: 9px;
+  letter-spacing: 0.08em;
+  line-height: 1;
+  color: rgba(18, 20, 23, 0.42);
+  font-weight: 600;
+}
+
+.reg-mark.is-dark-surface {
+  color: rgba(243, 241, 234, 0.35);
+}
+
+.reg-tl {
+  top: 5px;
+  left: 6px;
+}
+
+.reg-tr {
+  top: 5px;
+  right: 6px;
+}
+
+.reg-bl {
+  bottom: 5px;
+  left: 6px;
+}
+
+/* Grano procedural SVG (3% opacidad, pointer-events: none) */
+.paper-grain {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  opacity: 0.03;
+  pointer-events: none;
+  z-index: 9999;
+}
+
+/* Cabecera de lámina */
+.blade-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 16px 14px 10px 14px;
+  border-bottom: var(--border);
+  background: transparent;
+  flex-shrink: 0;
+  z-index: 10;
+}
+
+.blade-title-group {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+}
+
+.blade-tab-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 4px 8px;
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: 12px;
+  letter-spacing: 0.06em;
+  border: var(--border);
+  box-shadow: var(--shadow-hard);
+  text-transform: uppercase;
+  flex-shrink: 0;
+}
+
+.blade-title-main {
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: 15px;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.header-controls {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-shrink: 0;
+}
+
+.relay-live-badge {
+  display: none;
+  align-items: center;
+  gap: 5px;
+  padding: 3px 7px;
+  border: var(--border);
+  background: #FAF9F6;
+  color: var(--ink);
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+}
+
+.relay-live-badge.active {
+  display: inline-flex;
+}
+
+.relay-dot {
+  width: 7px;
+  height: 7px;
+  background: var(--b3-tab);
+  border: 1px solid var(--ink);
+  animation: pulseDot 1s steps(2, start) infinite;
+}
+
+@keyframes pulseDot {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.25; }
+}
+
+.audio-toggle {
+  padding: 4px 8px;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  border: var(--border);
+  background: #FAF9F6;
+  color: var(--ink);
+  box-shadow: var(--shadow-hard);
+  text-transform: uppercase;
+}
+
+.audio-toggle.is-off {
+  background: var(--chassis);
+  color: var(--ink-muted);
+}
+
+.audio-toggle:active {
+  transform: translate(1px, 1px);
+  box-shadow: 1px 1px 0 var(--ink);
+}
+
+/* Lengüeta de inyección del Remache Conductor */
+.inject-bar {
+  display: none;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 6px 14px;
+  background: #EFE7D2;
+  color: var(--ink);
+  border-bottom: var(--border);
+  flex-shrink: 0;
+}
+
+.inject-bar.visible {
+  display: flex;
+}
+
+.inject-label {
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.inject-actions {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-shrink: 0;
+}
+
+.btn-inject {
+  padding: 4px 9px;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  background: var(--brass);
+  color: var(--ink);
+  border: var(--border);
+  box-shadow: var(--shadow-hard);
+  max-width: 190px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.btn-inject:active {
+  transform: translate(1px, 1px);
+  box-shadow: 1px 1px 0 var(--ink);
+}
+
+.btn-inject-clear {
+  width: 24px;
+  height: 24px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 11px;
+  font-weight: 700;
+  border: var(--border);
+  background: #FAF9F6;
+  color: var(--ink);
+}
+
+/* Contenedor de láminas */
+.blade-stage {
+  position: relative;
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+.blade-view {
+  display: none;
+  flex: 1;
+  min-height: 0;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+.blade-view.is-active {
+  display: flex;
+}
+
+.blade-scroll {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  overflow-x: hidden;
+  padding: 12px 14px 96px 14px;
+  scrollbar-width: thin;
+  scrollbar-color: var(--ink) transparent;
+}
+
+.rivet-safe-bottom {
+  padding-bottom: 92px;
+}
+
+.rivet-safe-right {
+  padding-right: 90px;
+}
+
+/* Componentes técnicos comunes */
+.btn-tech {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  padding: 6px 10px;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  background: #FAF9F6;
+  color: var(--ink);
+  border: var(--border);
+  box-shadow: var(--shadow-hard);
+  transition: transform 0.06s ease;
+}
+
+.btn-tech:active {
+  transform: translate(1px, 1px);
+  box-shadow: 1px 1px 0 var(--ink);
+}
+
+.btn-tech-sm {
+  padding: 4px 7px;
+  font-size: 10px;
+}
+
+.btn-tech-brass {
+  background: var(--brass);
+  color: var(--ink);
+}
+
+.switch-seg {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  border: var(--border);
+  background: var(--chassis);
+  box-shadow: var(--shadow-hard);
+  flex-shrink: 0;
+}
+
+.switch-seg.cols-3 {
+  grid-template-columns: repeat(3, 1fr);
+}
+
+.switch-seg.cols-4 {
+  grid-template-columns: repeat(4, 1fr);
+}
+
+.switch-seg button {
+  padding: 7px 6px;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  border-right: var(--border);
+  background: transparent;
+  color: var(--ink);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.switch-seg button:last-child {
+  border-right: none;
+}
+
+.switch-seg button.is-selected {
+  background: var(--ink);
+  color: #FAF9F6;
+}
+
+.tech-card {
+  border: var(--border);
+  background: #FAF9F6;
+  box-shadow: var(--shadow-hard);
+  padding: 10px;
+}
+
+.tech-input {
+  width: 100%;
+  border: var(--border);
+  background: #FAF9F6;
+  color: var(--ink);
+  padding: 7px 9px;
+  font-size: 13px;
+  font-weight: 500;
+  border-radius: 0;
+}
+
+.micro-label {
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.07em;
+  text-transform: uppercase;
+  color: var(--ink-muted);
+}
+
+/* Notificación discreta en barra */
+.toast-strip {
+  position: absolute;
+  left: 14px;
+  bottom: 22px;
+  max-width: calc(100% - 104px);
+  padding: 6px 10px;
+  background: var(--ink);
+  color: #FAF9F6;
+  border: var(--border);
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  z-index: 75;
+  opacity: 0;
+  transform: translateY(6px);
+  pointer-events: none;
+  transition: opacity 0.14s ease, transform 0.14s ease;
+}
+
+.toast-strip.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
